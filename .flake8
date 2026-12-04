@@ -1,0 +1,5 @@
+[flake8]
+# Keep pre-commit's flake8 hook in sync with the CI lint step so both enforce
+# the same rule set. Line length matches [tool.black] in pyproject.toml.
+max-line-length = 88
+extend-ignore = E203,W503
