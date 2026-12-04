@@ -9,9 +9,10 @@
 
 ## Build & test
 
-No justfile, no noxfile, and **no GitHub Actions workflows** — `.travis.yml` is
-legacy and no longer runs. Use poetry (the `pyproject.toml` is
-`[tool.poetry]`-based) or plain pytest.
+No justfile and no noxfile. CI runs on **GitHub Actions**
+(`.github/workflows/pythonpackage.yml`): flake8 lint, pytest and Codecov upload
+across Python 3.8–3.13. Travis/Hound/pylint configs have been retired. Use
+poetry (the `pyproject.toml` is `[tool.poetry]`-based) or plain pytest.
 
 ```bash
 poetry install
@@ -29,7 +30,9 @@ python -m pytest entity_addict/test -v
 
 Style gates run through pre-commit (`.pre-commit-config.yaml`): flake8,
 autopep8, pyupgrade, reorder-python-imports, add-trailing-comma, mypy, and a
-commitizen `commit-msg` hook that enforces Conventional Commits.
+commitizen `commit-msg` hook that enforces Conventional Commits. The flake8 hook
+and the CI lint step share `.flake8` (88-char lines, `E203`/`W503` ignored), so
+local and CI lint agree.
 
 ```bash
 pre-commit install
@@ -52,9 +55,11 @@ at `entity_addict/test/`.
 
 ## Release
 
-- release-please drives versioning from Conventional Commits on `main`
-  (`release-please-config.json`, `release-type: python`).
-  `.release-please-manifest.json` is the single source of version truth.
+- The default branch is `master`. `release-please-config.json`
+  (`release-type: python`) and `.release-please-manifest.json` are committed,
+  but no workflow currently runs release-please, so versioning is configured
+  rather than active. `.release-please-manifest.json` is the single source of
+  version truth.
 - `feat:` → minor, `fix:` → patch, `chore:`/`docs:`/`ci:` → **no release**.
 - Use `chore:`/`docs:` for config and doc work so release-please does not cut a
   valueless version.
