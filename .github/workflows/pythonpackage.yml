@@ -12,7 +12,7 @@ permissions:
 jobs:
   python-check:
     name: Lint and test (${{ matrix.python-version }})
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
@@ -20,7 +20,26 @@ jobs:
         # all supported on paper. 3.6 and 3.7 are omitted because no current
         # GitHub-hosted runner provides them; they reached end of life in 2021
         # and 2023 respectively.
+        #
+        # Python 3.8/3.9 are no longer available to actions/setup-python on
+        # `ubuntu-latest` (now Ubuntu 26.04), which fails with
+        # "The version '3.8' ... was not found for Ubuntu 26.04". Pin those two
+        # to ubuntu-22.04, where the tool cache still ships them; keep the
+        # supported interpreters on ubuntu-latest.
         python-version: ["3.8", "3.9", "3.10", "3.11", "3.12", "3.13"]
+        include:
+          - python-version: "3.8"
+            os: ubuntu-22.04
+          - python-version: "3.9"
+            os: ubuntu-22.04
+          - python-version: "3.10"
+            os: ubuntu-latest
+          - python-version: "3.11"
+            os: ubuntu-latest
+          - python-version: "3.12"
+            os: ubuntu-latest
+          - python-version: "3.13"
+            os: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4

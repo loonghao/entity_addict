@@ -55,9 +55,11 @@ at `entity_addict/test/`.
 
 ## Release
 
-- release-please drives versioning from Conventional Commits on `main`
-  (`release-please-config.json`, `release-type: python`).
-  `.release-please-manifest.json` is the single source of version truth.
+- The default branch is `master`. `release-please-config.json`
+  (`release-type: python`) and `.release-please-manifest.json` are committed,
+  but no workflow currently runs release-please, so versioning is configured
+  rather than active. `.release-please-manifest.json` is the single source of
+  version truth.
 - `feat:` → minor, `fix:` → patch, `chore:`/`docs:`/`ci:` → **no release**.
 - Use `chore:`/`docs:` for config and doc work so release-please does not cut a
   valueless version.
