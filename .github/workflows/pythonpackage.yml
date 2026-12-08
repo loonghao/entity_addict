@@ -78,7 +78,7 @@ jobs:
       - name: Upload coverage to Codecov
         # Coverage upload is what .travis.yml actually did. It is best effort:
         # a Codecov outage must not fail the build.
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v7
         with:
           files: ./coverage.xml
           token: ${{ secrets.CODECOV_TOKEN }}
